@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente de IA para Priorización Médica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="diseño.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-700">Agente de IA - Priorización Médica</h1>
+    <nav class="space-x-2">
+      <a href="#home" class="text-gray-600 hover:text-blue-700 font-medium px-3 py-2 rounded-md hover:bg-gray-100 transition-colors">Inicio</a>
+      <a href="#agente" class="text-gray-600 hover:text-blue-700 font-medium px-3 py-2 rounded-md hover:bg-gray-100 transition-colors">Agente</a>
+      <a href="#resultados" class="text-gray-600 hover:text-blue-700 font-medium px-3 py-2 rounded-md hover:bg-gray-100 transition-colors">Resultados</a>
+    </nav>
+  </header>
+
+  <section id="home" class="p-8 max-w-4xl mx-auto bg-white shadow-md rounded-lg mt-8">
+    <h2 class="text-3xl font-bold mb-3 text-gray-800">Reduciendo la lista de espera con IA</h2>
+    <p class="mb-6 text-lg text-gray-600">Este prototipo clasifica automáticamente derivaciones clínicas según su urgencia (U, P, E) para optimizar el tiempo de atención.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+      <div class="bg-red-50 border border-red-200 p-4 rounded-lg">
+        <svg class="w-8 h-8 text-red-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <p class="font-semibold text-red-700">U – Urgente</g>
+        <p class="text-sm text-red-600">Atención en ≤ 72 horas</p>
+      </div>
+      <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+        <svg class="w-8 h-8 text-yellow-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="font-semibold text-yellow-700">P – Preferente</p>
+        <p class="text-sm text-yellow-600">Atención en 3–15 días</p>
+      </div>
+      <div class="bg-green-50 border border-green-200 p-4 rounded-lg">
+        <svg class="w-8 h-8 text-green-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        <p class="font-semibold text-green-700">E – Electiva</p>
+        <p class="text-sm text-green-600">Atención en 15–90 días</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agente" class="p-8 max-w-4xl mx-auto bg-white shadow-md rounded-lg mt-8">
+    <h2 class="text-3xl font-bold mb-4 text-center">Demostración del Agente</h2>
+    
+    <form id="form-agente" class="space-y-4 max-w-xl mx-auto bg-gray-100 p-6 rounded-lg shadow-inner">
+      <label class="block" for="file-upload">
+        <span class="text-gray-700 font-medium">Sube receta o texto clínico:</span>
+        <input id="file-upload" type="file" accept=".txt,.pdf,.jpg,.png" class="mt-2 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+      </label>
+      <label class="block" for="text-input">
+        <span class="text-gray-700 font-medium">O escribe un texto:</span>
+        <textarea id="text-input" rows="4" placeholder="Ej: Paciente con dolor torácico agudo..." class="mt-2 block w-full border rounded p-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+      </label>
+      <button id="btn-analizar" type="button" class="w-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+        <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M10 2.5a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V3.25A.75.75 0 0110 2.5zM15 6a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V6.75A.75.75 0 0115 6zM5 6a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V6.75A.75.75 0 015 6zM12.5 13a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393v-1.837A.75.75 0 0112.5 13zM7.5 13a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393v-1.837A.75.75 0 017.5 13z" clip-rule="evenodd" />
+        </svg>
+        Analizar con IA
+      </button>
+    </form>
+
+    <div id="panel-resultado" class="max-w-xl mx-auto mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center hidden resultado-animado">
+      <div class="flex-shrink-0 w-24 h-24 bg-blue-600 text-white rounded-lg flex items-center justify-center mr-4">
+        <span class="text-6xl font-bold">U</span>
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg text-blue-800">Nivel Sugerido: Urgente</h3>
+        <p class="text-blue-700"><strong>Confianza:</strong> 92%</p>
+        <p class="text-sm text-gray-600 mt-1"><strong>Justificación:</strong> Se detectaron términos relacionados con dolor torácico agudo y dificultad respiratoria.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="p-8 max-w-4xl mx-auto bg-white shadow-md rounded-lg mt-8 overflow-hidden">
+    <h2 class="text-3xl font-bold mb-4 text-gray-800">Impacto Esperado</h2>
+    <div class="rounded-lg shadow overflow-hidden border">
+      <table class="table-auto w-full">
+        <thead class="bg-gray-100 text-gray-700">
+          <tr>
+            <th class="p-3 text-left font-semibold">Indicador</th>
+            <th class="p-3 text-left font-semibold">Meta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b"><td class="p-3">Reducción del tiempo de priorización</td><td class="p-3 font-medium text-red-600">−70%</td></tr>
+          <tr class="border-b bg-gray-50"><td class="p-3">Disminución de errores de clasificación</td><td class="p-3 font-medium text-red-600">−30%</td></tr>
+          <tr class="border-b"><td class="p-3">Incremento en tiempo útil médico</td><td class="p-3 font-medium text-green-600">+20%</td></tr>
+          <tr><td class="p-3">ROI (primer año)</td><td class="p-3 font-medium text-green-600">>200%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="text-center p-8 text-sm text-gray-500 mt-12">
+    © 2025 Hackathon Sonda — Agente de IA para Priorización Médica
+  </footer>
+
+  <script>
+    const btnAnalizar = document.getElementById('btn-analizar');
+    const panelResultado = document.getElementById('panel-resultado');
+
+    btnAnalizar.addEventListener('click', () => {
+      // Muestra estado de "cargando"
+      btnAnalizar.disabled = true;
+      btnAnalizar.innerHTML = '<svg class="animate-spin h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Analizando...';
+      
+      // Resetea la animación y oculta
+      panelResultado.classList.add('hidden');
+      panelResultado.classList.remove('resultado-animado');
+      void panelResultado.offsetWidth; // Truco para forzar "reflow"
+
+      setTimeout(() => {
+        // Muestra el panel con la animación
+        panelResultado.classList.remove('hidden');
+        panelResultado.classList.add('resultado-animado');
+
+        // Restaura el botón
+        btnAnalizar.disabled = false;
+        btnAnalizar.innerHTML = '<svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2.5a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V3.25A.75.75 0 0110 2.5zM15 6a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V6.75A.75.75 0 0115 6zM5 6a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393V6.75A.75.75 0 015 6zM12.5 13a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393v-1.837A.75.75 0 0112.5 13zM7.5 13a.75.75 0 01.75.75v1.838l.68.392a.75.75 0 010 1.3l-.68.393v1.837a.75.75 0 01-1.5 0v-1.838l-.68-.392a.75.75 0 010-1.3l.68-.393v-1.837A.75.75 0 017.5 13z" clip-rule="evenodd" /></svg> Analizar con IA';
+      }, 1200);
+    });
+  </script>
+
+</body>
+</html>
